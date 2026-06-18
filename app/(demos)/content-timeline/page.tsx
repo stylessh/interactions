@@ -64,21 +64,18 @@ const BARS = generateBars();
 
 export default function ContentTimeline() {
   const [sliderValue, setSliderValue] = useState(0);
-  const [activeCheckpoint, setActiveCheckpoint] = useState(CHECKPOINTS[0]);
   const [isDragging, setIsDragging] = useState(false);
   const timelineRef = useRef<HTMLDivElement>(null);
   const [cardRef, cardBounds] = useMeasure();
 
-  // Update active checkpoint based on slider value
-  useEffect(() => {
-    // Find the last checkpoint that we've passed
+  // Derive the active checkpoint from the slider value: the last
+  // checkpoint we've passed (falling back to the first one).
+  const activeCheckpoint = useMemo(() => {
     const passedCheckpoint = [...CHECKPOINTS]
       .reverse()
-      .find(checkpoint => sliderValue >= checkpoint.value);
-    
-    if (passedCheckpoint) {
-      setActiveCheckpoint(passedCheckpoint);
-    }
+      .find((checkpoint) => sliderValue >= checkpoint.value);
+
+    return passedCheckpoint ?? CHECKPOINTS[0];
   }, [sliderValue]);
 
   const updateSliderValue = useCallback((clientX: number) => {

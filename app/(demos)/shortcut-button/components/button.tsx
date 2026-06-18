@@ -21,19 +21,6 @@ export function Button({
   const [pressed, setPressed] = useState(false);
   const [hotKeyPressed, setHotKeyPressed] = useState(false);
 
-  useHotkeys(
-    shortcut,
-    () => {
-      setPressed(true);
-      setHotKeyPressed(true);
-      handleClick();
-    },
-    [],
-    {
-      keydown: true,
-    }
-  );
-
   const handleClick = useCallback(() => {
     setTimeout(() => {
       setPressed(false);
@@ -41,6 +28,19 @@ export function Button({
       onClick?.();
     }, 150);
   }, [onClick]);
+
+  useHotkeys(
+    shortcut,
+    () => {
+      setPressed(true);
+      setHotKeyPressed(true);
+      handleClick();
+    },
+    [handleClick],
+    {
+      keydown: true,
+    }
+  );
 
   return (
     <motion.button
